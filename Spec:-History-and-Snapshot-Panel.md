@@ -1,6 +1,5 @@
-
 # History and Snapshot Panel Specification
-*Version: 1.0 — October 2025*
+*Version: 1.1 — October 2025*
 
 ## 1. Overview
 This specification outlines the design and functional behavior of the History and Snapshot Panel in the World Builder desktop application. The panel enables users to:
@@ -14,14 +13,14 @@ The system is modeled after Adobe Photoshop’s History panel, providing intuiti
 ## 2. Scope
 - The History and Snapshot Panel operates independently for each editing module (e.g., Landscape Editor, Dungeon Editor).
 - Each module maintains its own history stack and snapshot collection.
-- The panel is cleared when a module is closed or a new document is loaded.
+- The panel is cleared when a module is closed or a new document is loaded, except for snapshots, which persist.
 - Snapshots persist across sessions; history does not.
 
 ## 3. Definitions
 | Term            | Description                                                                 |
 |-----------------|-----------------------------------------------------------------------------|
 | History Entry   | An incremental record of user modifications made during the current session. Stored in memory. |
-| Snapshot        | A user-created save point representing the complete editor state at a specific moment. Stored on disk. |
+| Snapshot        | A user-created or automatically generated save point representing the complete editor state at a specific moment. Stored on disk. |
 | Forward History | Entries created after the currently selected history item.                   |
 | Active State    | The editor’s currently applied document state, as represented by the selected history or snapshot. |
 
@@ -51,9 +50,10 @@ The system is modeled after Adobe Photoshop’s History panel, providing intuiti
 
 ### 4.2 Snapshot Management
 #### Creation
-- Clicking “New Snapshot” captures a full copy of the editor’s current state.
+- **Snapshot 0** is automatically created when a document is first created, capturing the initial editor state.
+- Additional snapshots can be created by clicking “New Snapshot,” capturing a full copy of the editor’s current state.
 - Snapshots are created silently (no dialog).
-- Snapshots are auto-named sequentially (e.g., Snapshot 1, Snapshot 2, …).
+- Snapshots are auto-named sequentially (e.g., Snapshot 0, Snapshot 1, Snapshot 2, …).
 - Names can be edited inline via double-click.
 
 #### Persistence
@@ -73,15 +73,16 @@ The system is modeled after Adobe Photoshop’s History panel, providing intuiti
 - History and other snapshots are unaffected.
 
 #### Ordering
-- Entries (history and snapshots) are displayed in chronological order by creation date.
+- Snapshots are always listed at the top of the panel, sorted chronologically by creation date (Snapshot 0 is always the first).
+- History entries are listed below snapshots, also in chronological order by creation date.
 - The panel visually distinguishes snapshots from history entries (via icon or color).
 
 ## 5. UI and Interaction Design
 
 ### 5.1 Panel Layout
-- Unified list combining history entries and snapshots.
-- The currently active entry is highlighted.
-- Visual distinction between history and snapshots (via icons or color).
+- Unified list with snapshots displayed at the top, followed by history entries.
+- The currently active entry (snapshot or history) is highlighted.
+- Visual distinction between snapshots and history entries (via icons or color).
 
 ### 5.2 Toolbar Buttons
 | Icon | Function          | Behavior                                                    |
@@ -96,10 +97,11 @@ The system is modeled after Adobe Photoshop’s History panel, providing intuiti
 - Delete
 
 ## 6. Edge Cases and Rules
-- Creating a snapshot from an older history entry records that state but does not modify history. The snapshot is added to the bottom of the snapshot list.
+- **Snapshot 0** is automatically created when a document is initialized, it can be manually deleted.
+- Creating a snapshot from an older history entry records that state and adds the snapshot to the top section of the panel, maintaining chronological order among snapshots.
 - Selecting an older history entry allows editing, which deletes forward history entries but preserves snapshots.
 - Selecting a snapshot preserves all history entries but dims them visually.
-- Deleting a snapshot affects only that snapshot, leaving history intact.
+- Deleting a snapshot (except Snapshot 0) affects only that snapshot, leaving history intact.
 - History entries are cleared on session closure; snapshots persist.
 
 ## 7. Persistence Model
@@ -114,7 +116,4 @@ The system is modeled after Adobe Photoshop’s History panel, providing intuiti
 - Snapshots have distinct visual markers/icons.
 
 ## 9. Error Handling and Constraints
-- Delete actions prompt confirmation for snapshots and multi-entry history deletions.
-
-
-
+- Delete actions prompt confirmation for snapshots (except Snapshot 0) and multi-entry history deletions.
