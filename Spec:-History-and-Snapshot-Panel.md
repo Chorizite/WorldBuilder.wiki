@@ -101,7 +101,7 @@ The system is modeled after Adobe Photoshop’s History panel, providing intuiti
 - Creating a snapshot from an older history entry records that state and adds the snapshot to the top section of the panel, maintaining chronological order among snapshots.
 - Selecting an older history entry allows editing, which deletes forward history entries but preserves snapshots.
 - Selecting a snapshot preserves all history entries but dims them visually.
-- Deleting a snapshot (except Snapshot 0) affects only that snapshot, leaving history intact.
+- Deleting a snapshot affects only that snapshot, leaving history intact.
 - History entries are cleared on session closure; snapshots persist.
 
 ## 7. Persistence Model
