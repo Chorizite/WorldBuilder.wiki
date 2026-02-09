@@ -53,8 +53,6 @@ To work on an existing issue:
 
 ### Testing
 
-**Tests are required for all new features and bug fixes:**
-
 - Write tests that cover your changes
 - Ensure all existing tests pass
 - Run the full test suite before submitting
@@ -67,7 +65,6 @@ To work on an existing issue:
 - Keep changes focused and isolated—one feature or bug fix per PR
 - Avoid large, sweeping changes without prior discussion
 - Break large features into smaller, reviewable PRs
-- Stay synced with the main branch to avoid merge conflicts
 
 ### Before Submitting
 
