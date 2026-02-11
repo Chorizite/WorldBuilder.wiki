@@ -3,9 +3,8 @@
 We welcome contributions from the community! Thank you for helping make this project better.
 
 ## Quick Links
-
 - **Discord**: [Join #worldbuilder](https://discord.gg/WgwMMCB4Ny) for quick questions and discussion
-- **GitHub Issues**: For bug reports, feature requests, and detailed technical discussions
+- **GitHub Issues**: For bug reports, feature requests, and technical discussions
 
 ## Getting Started
 
@@ -17,86 +16,79 @@ We welcome contributions from the community! Thank you for helping make this pro
 
 **Important**: All changes must be made in a new branch. Never commit directly to the master branch.
 
-## Before You Start
-
-### New Features or Functionality Changes
-
-**Please create an issue first!** Before investing time in development:
-
-1. Open a GitHub issue or discuss on [Discord](https://discord.gg/WgwMMCB4Ny)
-2. Describe the problem you're solving and your proposed solution
-3. Wait for maintainer feedback
-4. Once there's agreement, start working on it
-
-This prevents duplicate work and ensures your contribution aligns with the project's direction.
+## How to Contribute
 
 ### Bug Fixes
+Bug fixes can be submitted directly as pull requests without prior discussion.
 
-Bug fixes can be submitted directly as pull requests. If you want to discuss your approach first, feel free to open an issue or chat on Discord.
+### Small Features & QoL Improvements
+For minor quality-of-life features, enhancements, or small additions:
+- You can implement and submit directly
+- Mention what you're working on in Discord to avoid duplicate work
+- Ask in Discord first if you want quick feedback on your approach
 
-### Claiming an Issue
+### Larger Features or Architectural Changes
+For substantial new features or changes that affect core functionality:
+1. **Start a discussion** (GitHub issue or Discord)
+2. Share your idea and approach—this isn't about getting "approval," it's about:
+   - Avoiding duplicate effort
+   - Ensuring alignment with project vision
+   - Getting early feedback that can save you time
+3. Once there's alignment on the direction, you can start implementing
 
-To work on an existing issue:
+**Why discuss first?** Early discussions prevent wasted effort, keep the codebase cohesive, and often surface better approaches. The goal is collaboration, not gatekeeping.
 
-1. Comment on the issue or message on Discord
-2. Wait for a maintainer to assign it to you
-3. This helps prevent duplicate work
+### Claiming Work
+Check the [GitHub Issues](link) for open tasks. To claim an issue:
+- Comment on the issue or mention it in Discord
+- This prevents duplicate work on the same feature
 
-## Code Guidelines
+## Development Guidelines
 
-### Code Style
-
+### Code Quality
 - Follow the `.editorconfig` settings (your IDE should pick these up automatically)
-- Fix all warnings before submitting your PR
-- Keep code clean and readable
-- Add XML Doc comments for public APIs
+- Fix linting warnings before submitting
+- Add XML Doc comments for public APIs when appropriate
 
 ### Testing
+- Write tests for your changes when practical
+- Run the test suite before submitting
+- Tests are strongly encouraged but not a strict requirement
 
-- Write tests that cover your changes
-- Ensure all existing tests pass
-- Run the full test suite before submitting
-- While new tests are highly encouraged, they aren't strictly required for minor changes
+## Pull Request Process
 
-## Pull Request Guidelines
-
-### Scope and Size
-
-- Keep changes focused and isolated—one feature or bug fix per PR
-- Avoid large, sweeping changes without prior discussion
-- Break large features into smaller, reviewable PRs
+### Keep PRs Focused
+- One feature or fix per PR
+- Break large features into smaller, reviewable chunks
+- Avoid massive refactors without discussion
 
 ### Before Submitting
+Quick checklist:
+- [ ] Branch is up-to-date with main
+- [ ] Tests pass
+- [ ] Warnings are fixed
 
-Verify that:
+### Submitting Your PR
+1. Push to your fork
+2. Open a PR against master
+3. Describe what changed and why
+4. Tag any related issues
+5. Wait for review
 
-- [ ] Your branch is up-to-date with the main branch
-- [ ] All tests pass
-- [ ] All CI/CD checks pass
-- [ ] All linting warnings are fixed
-- [ ] You've added tests for your changes
+**Draft PRs are encouraged.** Opening a draft PR early allows you to get feedback before completing all work, which can save time and ensure you're heading in the right direction.
 
-### Submission Process
+### After Submission
+- Address review feedback
+- Once approved, a maintainer will merge (we squash-merge, so individual commit messages aren't critical)
+- Feel free to ping on Discord
 
-1. Push your changes to your fork
-2. Open a pull request against the main branch
-3. Fill out the PR description (what changed and why)
-4. Wait for maintainer review
-5. Address any feedback or requested changes
-6. Once approved, a maintainer will merge your PR
+## Philosophy
 
-**Note**: All PRs are squash-merged, so individual commit messages aren't critical.
+We're balancing two goals:
+1. **Move fast and iterate** - Build features, get them in users' hands, learn from real feedback
+2. **Maintain quality** - Keep the codebase stable, cohesive, and maintainable long-term
 
-### Draft Pull Requests
-
-Consider opening a draft PR early if you want feedback before completing all work. This can save time and ensure you're on the right track.
-
-## Review Process
-
-- Pull requests are reviewed by project maintainers
-- Please be patient—maintainers may be busy, but we value your contribution
-- Response times are faster on [Discord](https://discord.gg/WgwMMCB4Ny) than GitHub Issues
+Initial implementations don't need to be perfect. We can improve things over time. The key is keeping communication open so we're working toward the same goals.
 
 ## Questions?
-
-Don't hesitate to ask! Jump into our [Discord](https://discord.gg/WgwMMCB4Ny) or open a GitHub issue.
+Ask on [Discord](https://discord.gg/WgwMMCB4Ny) or open a GitHub issue. Response times are usually faster on Discord.
