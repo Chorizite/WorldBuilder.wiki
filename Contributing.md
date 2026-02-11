@@ -64,7 +64,7 @@ Check the [GitHub Issues](https://github.com/Chorizite/WorldBuilder/issues) for 
 
 ### Before Submitting
 Quick checklist:
-- [ ] Branch is up-to-date with main
+- [ ] Branch is up-to-date with master
 - [ ] Tests pass
 - [ ] Warnings are fixed
 
