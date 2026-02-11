@@ -39,7 +39,7 @@ For substantial new features or changes that affect core functionality:
 **Why discuss first?** Early discussions prevent wasted effort, keep the codebase cohesive, and often surface better approaches. The goal is collaboration, not gatekeeping.
 
 ### Claiming Work
-Check the [GitHub Issues](link) for open tasks. To claim an issue:
+Check the [GitHub Issues](https://github.com/Chorizite/WorldBuilder/issues) for open tasks. To claim an issue:
 - Comment on the issue or mention it in Discord
 - This prevents duplicate work on the same feature
 
